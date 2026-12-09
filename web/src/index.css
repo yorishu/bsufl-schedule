@@ -18,7 +18,9 @@
   --color-ok: var(--ok);
   --color-ok-text: var(--ok-text);
   --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
   --color-danger-text: var(--danger-text);
+  --color-assessment-outline: var(--assessment-outline);
 }
 
 /* Тёмная тема (по умолчанию) */
@@ -39,7 +41,9 @@
   --ok: #10b981;
   --ok-text: #6ee7b7;
   --danger: #ef4444;
+  --on-danger: #000000;
   --danger-text: #fca5a5;
+  --assessment-outline: #fbbf24;
 }
 
 :root[data-theme="light"] {
@@ -58,7 +62,9 @@
   --ok: #059669;
   --ok-text: #047857;
   --danger: #dc2626;
+  --on-danger: #ffffff;
   --danger-text: #b91c1c;
+  --assessment-outline: #be8100;
 }
 
 html {

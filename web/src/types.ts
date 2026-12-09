@@ -1,10 +1,10 @@
-/** Пара из public/schedule.json (формат описан в CLAUDE.md, Этап 2). */
+/** Занятие из расписания или сессии. */
 export interface Lesson {
   id: string;
   date: string; // YYYY-MM-DD
   weekday: number; // 1 = пн … 7 = вс
-  start: string; // HH:MM
-  end: string;
+  start: string | null; // HH:MM, если указано
+  end: string | null;
   subject: string;
   type: string;
   teacher: string;
