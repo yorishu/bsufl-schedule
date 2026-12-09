@@ -201,18 +201,18 @@ export default function App() {
                 type="button"
                 onClick={() => setWeekStart((w) => addDays(w, -7))}
                 aria-label="Предыдущая неделя"
-                className="grid size-11 place-items-center rounded-xl hover:bg-surface-2"
+                className="grid size-11 shrink-0 place-items-center rounded-xl hover:bg-surface-2"
               >
                 <Icon name="chevronLeft" />
               </button>
-              <p className="min-w-40 text-center font-semibold" aria-live="polite">
+              <p className="min-w-0 flex-1 text-center text-sm font-semibold leading-tight sm:min-w-40 sm:flex-none sm:text-base" aria-live="polite">
                 {formatWeekRange(weekStart)}
               </p>
               <button
                 type="button"
                 onClick={() => setWeekStart((w) => addDays(w, 7))}
                 aria-label="Следующая неделя"
-                className="grid size-11 place-items-center rounded-xl hover:bg-surface-2"
+                className="grid size-11 shrink-0 place-items-center rounded-xl hover:bg-surface-2"
               >
                 <Icon name="chevronRight" />
               </button>
@@ -220,7 +220,7 @@ export default function App() {
                 type="button"
                 onClick={() => setWeekStart(startOfWeek(new Date()))}
                 disabled={isCurrentWeek}
-                className="ml-auto min-h-11 rounded-xl border border-line px-4 text-sm font-medium hover:bg-surface-2 disabled:opacity-40"
+                className="ml-auto min-h-11 shrink-0 rounded-xl border border-line px-3 text-sm font-medium hover:bg-surface-2 disabled:opacity-40 sm:px-4"
               >
                 Сегодня
               </button>

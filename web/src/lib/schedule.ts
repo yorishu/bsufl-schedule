@@ -1,4 +1,5 @@
 import type { Lesson, ScheduleData } from "../types";
+import { sessionLessons } from "../data/session";
 import { addDays, parseISO, toISO } from "./dates";
 
 /** Загрузка schedule.json. no-cache: всегда проверяем свежесть, офлайн вернёт кэш service worker. */
@@ -15,7 +16,8 @@ export async function loadSchedule(): Promise<ScheduleData> {
   ) {
     throw new Error("Файл расписания имеет неожиданный формат");
   }
-  return data as ScheduleData;
+  const schedule = data as ScheduleData;
+  return { ...schedule, lessons: [...schedule.lessons, ...sessionLessons] };
 }
 
 export function groupByDate(lessons: Lesson[]): Map<string, Lesson[]> {
@@ -26,7 +28,9 @@ export function groupByDate(lessons: Lesson[]): Map<string, Lesson[]> {
     else map.set(l.date, [l]);
   }
   for (const list of map.values()) {
-    list.sort((a, b) => a.start.localeCompare(b.start) || a.subject.localeCompare(b.subject, "ru"));
+    list.sort((a, b) =>
+      (a.start ?? "24:00").localeCompare(b.start ?? "24:00") || a.subject.localeCompare(b.subject, "ru"),
+    );
   }
   return map;
 }
@@ -36,7 +40,7 @@ export function groupBySlot(dayLessons: Lesson[]): Lesson[][] {
   const slots: Lesson[][] = [];
   for (const l of dayLessons) {
     const last = slots[slots.length - 1];
-    if (last && last[0].start === l.start) last.push(l);
+    if (last && l.start !== null && last[0].start === l.start) last.push(l);
     else slots.push([l]);
   }
   return slots;

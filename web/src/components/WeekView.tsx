@@ -99,6 +99,8 @@ export function WeekView({ weekStart, lessonsByDate, homework, todayISO, nowMinu
                         parallel={slot.length > 1}
                         isNow={
                           isToday &&
+                          lesson.start !== null &&
+                          lesson.end !== null &&
                           nowMinutes >= timeToMinutes(lesson.start) &&
                           nowMinutes < timeToMinutes(lesson.end)
                         }
